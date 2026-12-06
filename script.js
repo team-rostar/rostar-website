@@ -52,7 +52,7 @@
         navLinks.forEach((link) => link.classList.toggle('is-active', link.dataset.nav === entry.target.id));
       });
     }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
-    ['music', 'game', 'stadium', 'gallery', 'shorts', 'entry'].forEach((id) => {
+    ['music', 'game', 'gallery', 'shorts', 'stadium', 'entry'].forEach((id) => {
       const section = document.getElementById(id);
       if (section) sectionObserver.observe(section);
     });

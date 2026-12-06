@@ -1,0 +1,16 @@
+/* ROSTAR navigation order fix: keep STADIUM before ENTRY ID. */
+@media (min-width: 761px) {
+  .site-header .desktop-nav { display: flex !important; }
+  .site-header .desktop-nav a[data-nav="music"]   { order: 1 !important; }
+  .site-header .desktop-nav a[data-nav="game"]    { order: 2 !important; }
+  .site-header .desktop-nav a[data-nav="gallery"] { order: 3 !important; }
+  .site-header .desktop-nav a[data-nav="shorts"]  { order: 4 !important; }
+  .site-header .desktop-nav a[data-nav="stadium"] { order: 5 !important; }
+  .site-header .desktop-nav a[data-nav="entry"]   { order: 6 !important; }
+}
+.mobile-nav a[href="#music"]   { order: 1 !important; }
+.mobile-nav a[href="#game"]    { order: 2 !important; }
+.mobile-nav a[href="#gallery"] { order: 3 !important; }
+.mobile-nav a[href="#shorts"]  { order: 4 !important; }
+.mobile-nav a[href="#stadium"] { order: 5 !important; }
+.mobile-nav a[href="#entry"]   { order: 6 !important; }

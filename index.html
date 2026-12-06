@@ -33,6 +33,17 @@
   <link rel="stylesheet" href="v42-nav-order-fix.css?v=1">
 </head>
 <body class="rostar-intro-playing">
+  <script>
+    (() => {
+      for (const node of [...document.body.childNodes]) {
+        if (node.nodeType === 3 && /^(?:\\n|\/n)$/.test(node.textContent.trim())) {
+          node.remove();
+          continue;
+        }
+        if (node.nodeType === 1) break;
+      }
+    })();
+  </script>
   <div id="rostar-intro" aria-label="ROSTAR intro video">
     <video id="rostar-intro-video" autoplay muted playsinline preload="auto">
       <source src="assets/intro.mp4" type="video/mp4">

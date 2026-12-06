@@ -1,0 +1,165 @@
+
+/* Standalone ROSTAR brand introduction on the first page */
+.brand-intro-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1320px;
+  min-height: clamp(420px, 56vh, 620px);
+  margin: 0 auto clamp(42px, 5vw, 72px);
+  padding: clamp(28px, 3.5vw, 54px);
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #14294f;
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(111,190,220,.26), transparent 36%),
+    linear-gradient(135deg, #f5fbff 0%, #e6f5fc 58%, #d7edf8 100%);
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: clamp(20px, 2.4vw, 34px);
+  box-shadow: 0 18px 55px rgba(48,100,139,.10), inset 0 0 0 1px rgba(119,173,203,.10);
+}
+.brand-intro-section > *:not(.brand-intro-watermark) { position: relative; z-index: 1; }
+.brand-intro-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 16px;
+  color: #7189a2;
+  border-bottom: 1px solid rgba(70,111,147,.22);
+  font-size: 11px;
+  letter-spacing: .16em;
+}
+.brand-intro-content {
+  display: grid;
+  grid-template-columns: minmax(260px, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 100px);
+  padding: clamp(44px, 7vh, 88px) 0;
+}
+.brand-intro-kicker {
+  margin: 0 0 18px;
+  color: #7892aa;
+  font-size: 12px;
+  letter-spacing: .2em;
+}
+.brand-intro-title h1 {
+  margin: 0;
+  color: #14294f;
+  font-family: 'Bebas Neue','Barlow Condensed',sans-serif;
+  font-size: clamp(58px, 7.8vw, 112px);
+  font-weight: 800;
+  line-height: .82;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.brand-intro-title h1 span { color: #69b5d5; padding: 0 .04em; }
+.brand-intro-copy {
+  max-width: 720px;
+  padding-left: clamp(24px, 4vw, 58px);
+  border-left: 2px solid rgba(91,168,204,.55);
+}
+.brand-intro-copy h2 {
+  margin: 0 0 22px;
+  color: #14294f;
+  font-family: 'Bebas Neue','Barlow Condensed',sans-serif;
+  font-size: clamp(27px, 3vw, 43px);
+  line-height: 1.08;
+  letter-spacing: -.015em;
+}
+.brand-intro-copy p {
+  margin: 0;
+  max-width: 650px;
+  color: #47617f;
+  font-family: 'Manrope',sans-serif;
+  font-size: clamp(17px, 1.55vw, 23px);
+  line-height: 1.65;
+  letter-spacing: -.025em;
+}
+.brand-intro-bottom {
+  display: grid;
+  grid-template-columns: minmax(220px, .8fr) minmax(280px, 1fr) auto;
+  align-items: end;
+  gap: clamp(24px, 4vw, 64px);
+  padding-top: 28px;
+  border-top: 1px solid rgba(70,111,147,.22);
+}
+.brand-intro-bottom > div > p {
+  margin: 0 0 14px;
+  color: #7892aa;
+  font-size: 11px;
+  letter-spacing: .16em;
+}
+.brand-intro-bottom h3 {
+  margin: 0;
+  color: #14294f;
+  font-family: 'Bebas Neue','Barlow Condensed',sans-serif;
+  font-size: clamp(42px, 5.4vw, 76px);
+  line-height: .86;
+}
+.brand-intro-bottom h3 em { color: #69b5d5; font-style: normal; }
+.brand-intro-description {
+  max-width: 580px;
+  margin: 0;
+  color: #47617f;
+  font-family: 'Manrope',sans-serif;
+  font-size: clamp(15px, 1.25vw, 19px);
+  line-height: 1.7;
+}
+.brand-intro-index {
+  align-self: end;
+  color: #7892aa;
+  font-size: 11px;
+  letter-spacing: .14em;
+  white-space: nowrap;
+}
+.brand-intro-watermark {
+  position: absolute;
+  z-index: 0;
+  right: -2%;
+  top: 13%;
+  color: rgba(101,174,207,.075);
+  font-family: 'Bebas Neue',sans-serif;
+  font-size: clamp(300px, 46vw, 680px);
+  line-height: .8;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .brand-intro-section {
+    width: 100%;
+    min-height: 0;
+    margin: 0 auto 42px;
+    padding: 24px 22px 28px;
+    border-radius: 20px;
+  }
+  .brand-intro-topline { font-size: 9px; letter-spacing: .1em; }
+  .brand-intro-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 58px 0 48px;
+  }
+  .brand-intro-title h1 { font-size: clamp(58px, 15vw, 100px); }
+  .brand-intro-copy { padding-left: 18px; }
+  .brand-intro-copy h2 { font-size: 28px; margin-bottom: 12px; }
+  .brand-intro-copy p { font-size: 15px; }
+  .brand-intro-bottom {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 18px;
+    padding-top: 22px;
+  }
+  .brand-intro-bottom h3 { font-size: 54px; }
+  .brand-intro-description { font-size: 14px; }
+  .brand-intro-index { justify-self: end; }
+}
+
+.brand-intro-section, .brand-intro-section * { box-sizing: border-box; }
+.brand-intro-section { max-width: 1320px; }
+.brand-intro-content > *, .brand-intro-bottom > * { min-width: 0; }
+.brand-intro-title h1 { white-space: normal; }
+.brand-intro-copy h2 { overflow-wrap: anywhere; }
+@media (min-width: 761px) {
+  .brand-intro-content { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+}

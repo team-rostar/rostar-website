@@ -1,0 +1,80 @@
+/* v36: shrink the navy display window inside the existing silver player. */
+.hardware-main {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.hardware-main .hardware-screen {
+  display: grid !important;
+  width: 70% !important;
+  max-width: 720px !important;
+  min-width: 0 !important;
+  min-height: 70px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  padding: 5px 12px !important;
+  box-sizing: border-box !important;
+  border-radius: 8px !important;
+  gap: 10px !important;
+}
+
+.hardware-main .hardware-screen .hardware-eq {
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  height: 28px !important;
+}
+.hardware-main .hardware-screen .hardware-track-copy {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+.hardware-main .hardware-screen .hardware-track-copy small,
+.hardware-main .hardware-screen .hardware-track-copy p {
+  font-size: 12px !important;
+  line-height: 1.05 !important;
+}
+.hardware-main .hardware-screen .hardware-track-copy h3 {
+  font-size: clamp(22px, 1.9vw, 28px) !important;
+  line-height: 1 !important;
+}
+.hardware-main .hardware-screen .hardware-screen-brand {
+  font-size: 26px !important;
+  padding-left: 8px !important;
+}
+
+@media (max-width: 760px) {
+  .hardware-main .hardware-screen {
+    width: 90% !important;
+    max-width: 100% !important;
+    min-height: 64px !important;
+    padding: 5px 8px !important;
+    gap: 6px !important;
+  }
+  .hardware-main .hardware-screen .hardware-eq {
+    flex-basis: 22px !important;
+    width: 22px !important;
+    height: 25px !important;
+  }
+  .hardware-main .hardware-screen .hardware-track-copy small,
+  .hardware-main .hardware-screen .hardware-track-copy p {
+    font-size: 11px !important;
+  }
+  .hardware-main .hardware-screen .hardware-track-copy h3 {
+    font-size: clamp(16px, 4vw, 21px) !important;
+    line-height: 1.02 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+  .hardware-main .hardware-screen .hardware-screen-brand {
+    font-size: 20px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .hardware-main .hardware-screen {
+    width: 94% !important;
+    min-height: 60px !important;
+    padding: 4px 6px !important;
+  }
+  .hardware-main .hardware-screen .hardware-screen-brand { display: none !important; }
+}

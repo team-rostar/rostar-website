@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dff3fc">
+  <meta name="description" content="Enter the ROSTAR locker room and meet the team.">
+  <title>ROSTAR — Locker Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=35">
+  <link rel="stylesheet" href="v32-overrides.css?v=35">
+  <link rel="stylesheet" href="v34-overrides.css?v=35">
+  <link rel="stylesheet" href="v35-overrides.css?v=35">
+  <link rel="stylesheet" href="v38-gel-buttons.css?v=39">
+<link rel="stylesheet" href="v40-button-finish.css?v=40">
+  <link rel="stylesheet" href="locker-messages.css?v=1">
+  <link rel="stylesheet" href="locker-room-repair.css?v=7">
+</head>
+<body class="locker-room-page">
+  <div class="page-sheen" aria-hidden="true"></div>
+
+  <header class="site-header locker-site-header">
+    <a class="brand" href="index.html" aria-label="ROSTAR main home">
+      <img src="assets/rostar-logo.webp" alt="ROSTAR" class="brand-logo">
+      <span class="brand-sub">LOCKER ROOM / TEAM AREA</span>
+    </a>
+    <div class="locker-header-right">
+      <span class="locker-header-pass mono" id="headerEntryCode">ENTRY / VERIFYING</span>
+      <a class="small-control locker-home-link" href="index.html">← MAIN HOME</a>
+    </div>
+  </header>
+
+  <main class="locker-page-main">
+    <section class="locker-access-gate glass-panel" id="lockerAccessGate" hidden>
+      <div class="gate-emblem">R</div>
+      <p class="mini-label mono">CLUB ROSTAR / RESTRICTED AREA</p>
+      <h1>ENTRY ID<br><em>REQUIRED.</em></h1>
+      <p class="body-copy">The locker room is a separate space. Issue your personal Entry ID on the main page before entering.</p>
+      <a class="gel-button gel-button-primary" href="index.html#entry"><span>GET YOUR ENTRY ID</span><b>↗</b></a>
+      <a class="gate-back-link mono" href="index.html">← BACK TO MAIN HOME</a>
+    </section>
+
+    <div class="locker-page-content" id="lockerPageContent" hidden>
+      <section class="locker-section" id="locker">
+        <div class="locker-hero">
+          <div class="locker-background"></div>
+          <div class="locker-hero-copy">
+            <p class="section-kicker mono"><span class="signal-dot"></span> 01 / TEAM AREA · ACCESS GRANTED</p>
+            <h2>WELCOME TO<br>THE <em>LOCKER ROOM.</em></h2>
+            <p>Five players. Five lockers. Choose who you want to meet.</p>
+          </div>
+          <div class="locker-hero-index mono">CLUB ROSTAR / HOME LOCKER</div>
+        </div>
+
+        <div class="locker-content">
+          <div class="locker-pass-strip">
+            <div><span class="mini-label mono">YOUR ENTRY PASS</span><strong id="lockerGuestName">GUEST</strong></div>
+            <div><span class="mini-label mono">ENTRY ID</span><strong id="lockerGuestCode">R-26-0000</strong></div>
+            <div><span class="mini-label mono">YOUR FAN NUMBER</span><strong id="lockerFanNumber">#00</strong></div>
+            <span class="locker-pass-status mono"><i></i> VERIFIED</span>
+            <button class="small-control delete-control locker-delete-pass" id="deleteLockerPass" type="button">DELETE ENTRY ID</button>
+          </div>
+
+          <div class="section-heading locker-heading">
+            <div><h2>CHOOSE YOUR <em>PLAYER.</em></h2></div>
+            <div class="section-aside mono"><span>ROSTAR</span></div>
+          </div>
+
+          <div class="locker-grid" id="lockerGrid">
+            <button class="locker-card" type="button" data-player-index="0"><span class="locker-door"><span class="locker-light"></span><span class="locker-number">17</span><span class="locker-name">YUGEON</span><span class="locker-handle"></span></span><span class="locker-card-bottom"><b>PLAYER 01</b><span>AVAILABLE</span></span></button>
+            <button class="locker-card" type="button" data-player-index="1"><span class="locker-door"><span class="locker-light"></span><span class="locker-number">23</span><span class="locker-name">REN</span><span class="locker-handle"></span></span><span class="locker-card-bottom"><b>PLAYER 02</b><span>AVAILABLE</span></span></button>
+            <button class="locker-card" type="button" data-player-index="2"><span class="locker-door"><span class="locker-light"></span><span class="locker-number">06</span><span class="locker-name">YUHYEON</span><span class="locker-handle"></span></span><span class="locker-card-bottom"><b>PLAYER 03</b><span>AVAILABLE</span></span></button>
+            <button class="locker-card" type="button" data-player-index="3"><span class="locker-door"><span class="locker-light"></span><span class="locker-number">99</span><span class="locker-name">YUNJE</span><span class="locker-handle"></span></span><span class="locker-card-bottom"><b>PLAYER 04</b><span>AVAILABLE</span></span></button>
+            <button class="locker-card" type="button" data-player-index="4"><span class="locker-door"><span class="locker-light"></span><span class="locker-number">56</span><span class="locker-name">JOOWON</span><span class="locker-handle"></span></span><span class="locker-card-bottom"><b>PLAYER 05</b><span>AVAILABLE</span></span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="locker-messages-section" id="playerMessages" aria-labelledby="teamMessagesTitle">
+        <div class="locker-messages-heading">
+          <div>
+            <p class="mini-label mono">02 / PLAYER COMMUNICATION</p>
+            <h2 id="teamMessagesTitle">PLAYER'S <em>NOTE.</em></h2>
+            <p class="locker-messages-intro">Messages from Members.</p>
+          </div>
+        </div>
+
+        <div class="locker-message-list locker-player-message-list" id="lockerMessageList">
+          <article class="locker-letter-card locker-player-note">
+            <div class="locker-letter-topline"><span class="locker-letter-label">PLAYER'S NOTE · 01</span><time datetime="2026-12-05">DEC 05, 2026</time></div>
+            <div class="locker-letter-body">
+              <p class="locker-letter-eyebrow mono">PLAYER 01 · YUGEON</p>
+              <h3>A NOTE FROM YUGEON.</h3>
+              <p>Hi! I'm so happy that you're here with us. I hope our music and every moment we share can become a good memory for you. See you soon!</p>
+              <div class="locker-letter-signoff"><span>YOUR PLAYER,</span><strong>YUGEON <small>#17</small></strong></div>
+            </div>
+            <div class="locker-letter-footer"><span>PLAYER NOTE NO. 001</span><span>YUGEON / #17</span></div>
+          </article>
+
+          <article class="locker-letter-card locker-player-note">
+            <div class="locker-letter-topline"><span class="locker-letter-label">PLAYER'S NOTE · 02</span><time datetime="2026-12-05">DEC 05, 2026</time></div>
+            <div class="locker-letter-body">
+              <p class="locker-letter-eyebrow mono">PLAYER 02 · REN</p>
+              <h3>A NOTE FROM REN.</h3>
+              <p>Thank you for stopping by our locker room. I can't wait to share more moments and music with you. Let's keep making great memories together!</p>
+              <div class="locker-letter-signoff"><span>YOUR PLAYER,</span><strong>REN <small>#23</small></strong></div>
+            </div>
+            <div class="locker-letter-footer"><span>PLAYER NOTE NO. 002</span><span>REN / #23</span></div>
+          </article>
+
+          <article class="locker-letter-card locker-player-note">
+            <div class="locker-letter-topline"><span class="locker-letter-label">PLAYER'S NOTE · 03</span><time datetime="2026-12-05">DEC 05, 2026</time></div>
+            <div class="locker-letter-body">
+              <p class="locker-letter-eyebrow mono">PLAYER 03 · YUHYEON</p>
+              <h3>A NOTE FROM YUHYEON.</h3>
+              <p>I'm really glad we're on this journey together. I hope you find something special in everything we create. Thank you for cheering us on!</p>
+              <div class="locker-letter-signoff"><span>YOUR PLAYER,</span><strong>YUHYEON <small>#06</small></strong></div>
+            </div>
+            <div class="locker-letter-footer"><span>PLAYER NOTE NO. 003</span><span>YUHYEON / #06</span></div>
+          </article>
+
+          <article class="locker-letter-card locker-player-note">
+            <div class="locker-letter-topline"><span class="locker-letter-label">PLAYER'S NOTE · 04</span><time datetime="2026-12-05">DEC 05, 2026</time></div>
+            <div class="locker-letter-body">
+              <p class="locker-letter-eyebrow mono">PLAYER 04 · YUNJE</p>
+              <h3>A NOTE FROM YUNJE.</h3>
+              <p>It's always exciting to think about the next time we'll meet. Until then, stay happy and healthy. I'll be looking forward to seeing you!</p>
+              <div class="locker-letter-signoff"><span>YOUR PLAYER,</span><strong>YUNJE <small>#99</small></strong></div>
+            </div>
+            <div class="locker-letter-footer"><span>PLAYER NOTE NO. 004</span><span>YUNJE / #99</span></div>
+          </article>
+
+          <article class="locker-letter-card locker-player-note">
+            <div class="locker-letter-topline"><span class="locker-letter-label">PLAYER'S NOTE · 05</span><time datetime="2026-12-05">DEC 05, 2026</time></div>
+            <div class="locker-letter-body">
+              <p class="locker-letter-eyebrow mono">PLAYER 05 · JOOWON</p>
+              <h3>A NOTE FROM JOOWON.</h3>
+              <p>Thanks for being here and supporting us. I hope every time you visit, there's a new little reason to smile. See you again soon!</p>
+              <div class="locker-letter-signoff"><span>YOUR PLAYER,</span><strong>JOOWON <small>#56</small></strong></div>
+            </div>
+            <div class="locker-letter-footer"><span>PLAYER NOTE NO. 005</span><span>JOOWON / #56</span></div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer locker-page-footer">
+    <div class="footer-main"><div><div class="footer-wordmark">ROSTAR<span>®</span></div><p>HERE TO BELONG.<br>THIS IS OUR TEAM.</p></div><a href="index.html" class="back-top mono">BACK TO MAIN HOME ↑</a></div>
+    <div class="footer-bottom mono"><span>CLUB ROSTAR / TEAM AREA</span><span>ROSTER</span><span>© ROSTAR. ALL RIGHTS RESERVED.</span></div>
+  </footer>
+
+  <!-- PLAYER PROFILE: appears only after a locker is selected. -->
+  <div class="player-view" id="playerView" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="profileName">
+    <header class="player-view-header"><a href="index.html" class="player-view-brand">ROSTAR<span> / PLAYER PROFILE</span></a><button class="player-close" id="closePlayer" type="button">BACK TO LOCKER ×</button></header>
+    <div class="player-view-content">
+      <div class="player-visual-panel">
+        <div class="player-figure" id="playerFigure"><img class="profile-full-image" id="profileFullImage" src="" alt="Yugeon profile portrait" hidden><div class="figure-shape" id="profileFigureFallback"><span class="figure-number" id="figureNumber">17</span></div></div>
+      </div>
+      <aside class="player-info-panel">
+        <p class="mini-label mono">OFFICIAL PROFILE / 2026</p>
+        <p class="profile-number-large" id="profileNumberLarge">#17</p>
+        <h1 id="profileName">YUGEON</h1>
+        <div class="profile-divider"></div>
+        <p class="mini-label mono">PLAYER PROFILE</p>
+        <div class="profile-data"><span>NAME</span><b id="profileKoreanName">유건</b></div>
+        <div class="profile-data"><span>NUMBER</span><b id="profileDataNumber">17</b></div>
+        <div class="profile-data"><span>TEAM</span><b>ROSTAR</b></div>
+        <p class="profile-placeholder-copy">Member introduction and profile details will be added here.</p>
+        <div class="profile-status mono"><i></i> ACTIVE ROSTAR</div>
+      </aside>
+      <aside class="player-media-panel">
+        <div class="player-media-heading"><div><p class="mini-label mono">PERSONAL ARCHIVE</p><h2>SHORTS <em>& IMAGES</em></h2></div><span class="mono">MEDIA / 03</span></div>
+        <div class="player-media-grid">
+          <button type="button" class="player-media-tile media-tile-one" data-profile-media="PHOTO 01"><img class="player-media-image" alt="Player photo 01" hidden><b>01</b><span>PHOTO</span></button>
+          <button type="button" class="player-media-tile media-tile-two" data-profile-media="PHOTO 02"><img class="player-media-image" alt="Player photo 02" hidden><b>02</b><span>PHOTO</span></button>
+          <button type="button" class="player-media-tile media-tile-three" data-profile-media="SHORT 01" aria-label="Play Yugeon short video"><video class="player-media-video" playsinline loop preload="metadata" hidden></video><img class="player-media-image" alt="Player short 01" hidden><b>▶</b><span class="media-play-button" aria-hidden="true">▶</span></button>
+        </div>
+        <div class="player-switcher"><button type="button" id="prevPlayer">← PREVIOUS</button><span class="mono" id="playerCounter">01 / 05</span><button type="button" id="nextPlayer">NEXT →</button></div>
+        <button type="button" class="back-locker-button" id="backLocker">← BACK TO LOCKER ROOM</button>
+      </aside>
+    </div>
+  </div>
+
+  <div class="media-lightbox" id="mediaLightbox" aria-hidden="true">
+    <button type="button" class="media-lightbox-close" id="closeMediaLightbox" aria-label="Close media">×</button>
+    <img id="mediaLightboxImage" alt="Expanded player photo" hidden>
+    <video id="mediaLightboxVideo" controls playsinline loop hidden></video>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="locker-room.js?v=3"></script>
+</body>
+</html>

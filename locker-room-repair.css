@@ -1,0 +1,296 @@
+
+/* ROSTAR locker room repair: full-bleed profile image + source-native media proportions */
+.player-visual-panel{
+  position:relative !important;
+  display:block !important;
+  min-height:590px !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  border-radius:14px !important;
+  background:#8fc5e2 !important;
+}
+.player-figure{
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  margin:0 !important;
+  display:block !important;
+  overflow:hidden !important;
+  background:transparent !important;
+}
+.player-figure:before{display:none !important}
+.profile-full-image{
+  position:absolute !important;
+  inset:0 !important;
+  z-index:2 !important;
+  display:block;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  object-fit:cover !important;
+  object-position:center 36% !important;
+  filter:none !important;
+  animation:none !important;
+}
+.profile-full-image[hidden]{display:none !important}
+.player-figure.has-full-image .figure-shape{display:none !important}
+
+/* Three media columns share a width, while each keeps its own original aspect ratio. */
+.player-media-grid{
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  grid-template-rows:auto !important;
+  grid-auto-rows:auto !important;
+  align-items:start !important;
+  gap:10px !important;
+}
+.player-media-tile,
+.player-media-tile:nth-child(3){
+  position:relative !important;
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  height:auto !important;
+  grid-column:auto !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  background:#d8e8f1 !important;
+}
+.player-media-tile:nth-child(1){aspect-ratio:928 / 1232 !important}
+.player-media-tile:nth-child(2){aspect-ratio:1542 / 2048 !important}
+.player-media-tile:nth-child(3){aspect-ratio:9 / 16 !important}
+.player-media-tile:before{display:none !important}
+.player-media-tile b,.player-media-tile span{display:none !important}
+.player-media-image,
+.player-media-video{
+  position:absolute !important;
+  inset:0 !important;
+  display:block;
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  background:#d8e8f1 !important;
+}
+.player-media-image[hidden],.player-media-video[hidden]{display:none !important}
+.player-media-tile.has-media-image,.player-media-tile.has-media-video{background:#d8e8f1 !important}
+@media(max-width:760px){
+  .player-visual-panel{min-height:430px !important}
+  .player-media-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:7px !important}
+}
+
+
+/* Media archive: equal thumbnail ratio; lightbox restores each asset's full view. */
+.player-media-tile,
+.player-media-tile:nth-child(3){
+  aspect-ratio:3 / 4 !important;
+  min-height:0 !important;
+}
+.player-media-image,
+.player-media-video{
+  object-fit:cover !important;
+}
+.player-media-tile .media-play-button{
+  position:absolute !important;
+  z-index:5 !important;
+  left:50% !important;
+  top:50% !important;
+  bottom:auto !important;
+  transform:translate(-50%,-50%) !important;
+  display:grid !important;
+  place-items:center !important;
+  width:54px !important;
+  height:54px !important;
+  padding-left:4px !important;
+  border:1px solid rgba(255,255,255,.88) !important;
+  border-radius:50% !important;
+  background:rgba(8,28,48,.62) !important;
+  color:#fff !important;
+  font:22px/1 Arial,sans-serif !important;
+  box-shadow:0 4px 18px rgba(0,0,0,.22) !important;
+  pointer-events:none !important;
+}
+.player-media-tile.media-tile-three{cursor:pointer}
+.media-lightbox{
+  position:fixed;
+  inset:0;
+  z-index:10050;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:48px 24px 24px;
+  background:rgba(3,12,23,.94);
+}
+.media-lightbox.is-open{display:flex}
+.media-lightbox img,
+.media-lightbox video{
+  display:block;
+  max-width:min(92vw,1200px);
+  max-height:88vh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  box-shadow:0 12px 48px rgba(0,0,0,.35);
+}
+.media-lightbox img[hidden],
+.media-lightbox video[hidden]{display:none !important}
+.media-lightbox video{width:min(92vw,480px);max-height:88vh;background:#000}
+.media-lightbox-close{
+  position:absolute;
+  top:16px;
+  right:20px;
+  width:44px;
+  height:44px;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:50%;
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  font-size:30px;
+  line-height:1;
+  cursor:pointer;
+}
+body.media-lightbox-open{overflow:hidden}
+
+/* Center the three media thumbnails as one group in the archive panel. */
+.player-media-grid{
+  width:min(100%,900px) !important;
+  margin:22px auto !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  justify-content:center !important;
+  justify-items:stretch !important;
+  gap:18px !important;
+}
+@media(max-width:760px){
+  .player-media-grid{
+    width:min(100%,640px) !important;
+    margin:18px auto !important;
+    gap:8px !important;
+  }
+}
+
+/* Vertically center the media row within its panel (not just horizontally). */
+.player-media-panel{
+  display:flex !important;
+  flex-direction:column !important;
+}
+.player-media-grid{
+  width:100% !important;
+  margin-top:auto !important;
+  margin-bottom:auto !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+  align-self:stretch !important;
+}
+
+/* Precisely center the thumbnail group on the vertical midpoint of its panel. */
+.player-media-panel{
+  position:relative !important;
+  display:block !important;
+}
+.player-media-heading{
+  position:relative !important;
+  z-index:2 !important;
+}
+.player-media-grid{
+  position:absolute !important;
+  top:50% !important;
+  left:18px !important;
+  right:18px !important;
+  width:auto !important;
+  margin:0 !important;
+  transform:translateY(-50%) !important;
+  z-index:1 !important;
+}
+.player-switcher,
+.back-locker-button{
+  position:relative !important;
+  z-index:2 !important;
+}
+.player-switcher{margin-top:0 !important}
+@media(max-width:760px){
+  .player-media-grid{
+    left:12px !important;
+    right:12px !important;
+    top:50% !important;
+    margin:0 !important;
+  }
+}
+
+/* RESTORE MEDIA PANEL FLOW — keep heading, media, and controls in separate rows. */
+.player-media-panel{
+  position:relative !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:flex-start !important;
+  align-items:stretch !important;
+  padding:clamp(18px,2vw,28px) !important;
+  min-height:590px !important;
+}
+.player-media-heading{
+  position:static !important;
+  z-index:auto !important;
+  flex:0 0 auto !important;
+  width:100% !important;
+  margin:0 !important;
+}
+.player-media-grid{
+  position:relative !important;
+  inset:auto !important;
+  top:auto !important;
+  left:auto !important;
+  right:auto !important;
+  transform:none !important;
+  z-index:auto !important;
+  flex:1 1 auto !important;
+  width:100% !important;
+  max-width:900px !important;
+  margin:22px auto !important;
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  grid-template-rows:auto !important;
+  align-content:center !important;
+  align-items:center !important;
+  justify-items:stretch !important;
+  gap:clamp(8px,1.2vw,18px) !important;
+}
+.player-media-tile,
+.player-media-tile:nth-child(3){
+  width:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  height:auto !important;
+  aspect-ratio:3 / 4 !important;
+  grid-column:auto !important;
+}
+.player-switcher{
+  position:static !important;
+  z-index:auto !important;
+  flex:0 0 auto !important;
+  width:100% !important;
+  margin:0 !important;
+  padding-top:14px !important;
+}
+.back-locker-button{
+  position:static !important;
+  z-index:auto !important;
+  flex:0 0 auto !important;
+  align-self:flex-start !important;
+  display:inline-flex !important;
+  width:auto !important;
+  max-width:max-content !important;
+  min-height:0 !important;
+  height:auto !important;
+  margin:10px 0 0 !important;
+  padding:9px 14px !important;
+  border-radius:999px !important;
+  font:700 11px/1.2 var(--mono) !important;
+  white-space:nowrap !important;
+}
+@media(max-width:760px){
+  .player-media-panel{min-height:520px !important;padding:16px !important}
+  .player-media-grid{width:100% !important;gap:7px !important;margin:16px auto !important}
+  .back-locker-button{font-size:9px !important;padding:8px 10px !important}
+}

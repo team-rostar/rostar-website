@@ -1,0 +1,285 @@
+/* v34: remove the clipped duplicate track caption, contain the player,
+   make the player animation visibly active, and raise the site's type scale. */
+
+/* Prevent accidental horizontal page overflow without cropping page content. */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+*, *::before, *::after { box-sizing: border-box; }
+.content-shell,
+.content-section,
+.music-section {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.content-shell { overflow-x: clip; }
+.content-section { overflow: visible; }
+.music-section { overflow-x: clip; }
+
+/* The duplicate track caption below the device is intentionally removed in HTML. */
+.music-section > .section-footnote { display: none !important; }
+
+/* Raise the global type scale; keep the original Bebas Neue display face. */
+body { font-size: 17px; }
+.mono { font-size: 13px !important; }
+.site-header .desktop-nav a { font-size: 15px !important; }
+.mobile-nav a { font-size: 22px !important; }
+.mobile-nav a span { font-size: 13px !important; }
+.mobile-nav p { font-size: 12px !important; }
+.section-kicker, .mini-label { font-size: 13px !important; }
+.section-aside, .panel-topline { font-size: 13px !important; }
+.hero-entry-topline { font-size: 12px !important; }
+.hero-entry-heading .hero-kicker { font-size: 14px !important; }
+.hero-entry-intro { font-size: 17px !important; line-height: 1.65 !important; }
+.hero-pass-form label { font-size: 15px !important; }
+.hero-pass-form input, .hero-pass-form select { font-size: 16px !important; }
+.fan-number-hint { font-size: 14px !important; }
+.gel-button, .small-control { font-size: 14px !important; }
+.section-footnote { font-size: 13px !important; }
+.film-meta, .home-feature-top, .home-stadium-footer p { font-size: 13px !important; }
+.home-stadium-visual-copy > p { font-size: 13px !important; }
+.home-stadium-visual-top, .home-stadium-visual-bottom { font-size: 12px !important; }
+.home-stadium-feature small { font-size: 12px !important; }
+.short-card-meta { font-size: 13px !important; }
+.gallery-tile-meta, .gallery-tile-label { font-size: 13px !important; }
+.hero-issued-pass .issued-actions .small-control { font-size: 14px !important; }
+.hero-issued-pass .issued-actions .enter-locker-action { font-size: 16px !important; }
+
+/* ROSTAR MP3: one responsive device that always fits its content column. */
+.music-section .section-heading { margin-bottom: clamp(24px, 3vw, 38px); }
+.music-player.hardware-player {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 22px) !important;
+  width: min(860px, calc(100% - 24px)) !important;
+  max-width: calc(100% - 24px) !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: clamp(12px, 1.6vw, 20px) clamp(14px, 2vw, 24px) !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  border-radius: 88px;
+}
+.hardware-lens {
+  flex: 0 0 clamp(92px, 11vw, 132px) !important;
+  width: clamp(92px, 11vw, 132px) !important;
+  max-width: 100%;
+  min-width: 0 !important;
+}
+.hardware-main {
+  flex: 1 1 0% !important;
+  width: 0 !important;
+  max-width: 100%;
+  min-width: 0 !important;
+  box-sizing: border-box;
+}
+.hardware-topline {
+  font-size: 13px !important;
+  line-height: 1.25;
+  letter-spacing: .045em !important;
+  gap: 8px !important;
+}
+.hardware-topline span { min-width: 0; }
+.hardware-screen {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  gap: clamp(7px, 1.15vw, 13px);
+  padding: 10px clamp(9px, 1.3vw, 16px);
+}
+.hardware-eq { flex: 0 0 38px; min-width: 0; gap: 3px; }
+.hardware-track-copy {
+  flex: 1 1 0% !important;
+  width: 0;
+  min-width: 0 !important;
+  overflow: hidden;
+}
+.hardware-track-copy small { font-size: 12px !important; line-height: 1.3; }
+.hardware-track-copy h3 {
+  font-size: clamp(24px, 2.5vw, 34px) !important;
+  line-height: 1.06 !important;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hardware-track-copy p { font-size: 13px !important; line-height: 1.35; }
+.hardware-screen-brand { flex: 0 0 auto; font-size: 32px !important; }
+.hardware-control-row {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) minmax(125px, 165px);
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  gap: clamp(8px, 1.1vw, 14px);
+  padding: 12px 4px 0;
+}
+.hardware-transport { display: flex; min-width: 0; gap: 6px; }
+.hardware-player .music-skip-button {
+  width: 36px;
+  height: 34px;
+  font-size: 13px !important;
+}
+.hardware-player .music-play-button {
+  width: 46px;
+  height: 42px;
+  font-size: 20px !important;
+}
+.hardware-timeline { flex: 1 1 auto; min-width: 0 !important; width: 100%; }
+.hardware-timeline .music-time-row { font-size: 13px !important; margin-bottom: 6px; }
+.hardware-player .music-seek { width: 100%; min-width: 0; height: 6px; }
+.hardware-volume {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+.hardware-volume label { font-size: 13px !important; }
+.hardware-volume input { width: 100%; min-width: 0; }
+.hardware-player .music-player-note {
+  margin: 8px 5px 0;
+  color: #456583;
+  font-size: 12px !important;
+  line-height: 1.35;
+}
+
+/* Continuous visual motion while idle; stronger VU response during playback. */
+.music-section.music-motion-ready .section-heading,
+.music-section.music-motion-ready .hardware-player {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+.music-section .section-heading {
+  animation: rostarMusicHeadingIn .72s ease-out both;
+}
+.music-player.hardware-player {
+  animation: rostarPlayerFloat 5.8s ease-in-out infinite, rostarPlayerIntro .95s cubic-bezier(.2,.72,.25,1) both;
+}
+.hardware-lens-ring.ring-one { animation: rostarRingTurn 17s linear infinite; }
+.hardware-lens-ring.ring-two { animation: rostarRingTurn 23s linear infinite reverse; }
+.hardware-lens-core { animation: rostarLensPulse 3.8s ease-in-out infinite; }
+.hardware-lens-glint { animation: rostarLensIdleGlint 4.8s ease-in-out infinite; }
+.hardware-eq i {
+  transform: scaleY(.35);
+  transform-origin: center;
+  animation: rostarEqIdle 1.05s ease-in-out infinite alternate;
+}
+.hardware-eq i:nth-child(2) { animation-duration: .82s; animation-delay: -.25s; }
+.hardware-eq i:nth-child(3) { animation-duration: 1.18s; animation-delay: -.6s; }
+.hardware-eq i:nth-child(4) { animation-duration: .9s; animation-delay: -.15s; }
+.hardware-eq i:nth-child(5) { animation-duration: 1.24s; animation-delay: -.72s; }
+.hardware-eq i:nth-child(6) { animation-duration: .98s; animation-delay: -.35s; }
+.hardware-eq i:nth-child(7) { animation-duration: 1.12s; animation-delay: -.48s; }
+.hardware-player .hardware-screen::after {
+  background-size: 220% 100%;
+  animation: rostarIdleScreenGlint 5.4s ease-in-out infinite;
+}
+.hardware-player.is-playing { animation-duration: 4.8s, .95s; }
+.hardware-player.is-playing .hardware-eq i { animation: rostarEq .58s ease-in-out infinite alternate; }
+.hardware-player.is-playing .hardware-screen::after { animation: rostarScreenGlint 2.8s ease-in-out infinite; }
+.hardware-player.is-playing .hardware-lens-glint { animation-duration: 2.2s; }
+@keyframes rostarMusicHeadingIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes rostarPlayerIntro {
+  from { opacity: 0; transform: translateY(22px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes rostarPlayerFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+@keyframes rostarRingTurn { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes rostarLensPulse { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.16); } }
+@keyframes rostarLensIdleGlint { 0%,100% { opacity: .28; transform: translateX(-3px) rotate(-42deg); } 50% { opacity: .9; transform: translateX(7px) rotate(-42deg); } }
+@keyframes rostarEqIdle { from { transform: scaleY(.18); opacity: .62; } to { transform: scaleY(.84); opacity: 1; } }
+@keyframes rostarEq { from { transform: scaleY(.18); } to { transform: scaleY(1); } }
+@keyframes rostarIdleScreenGlint { 0%,100% { background-position: 100% 0; opacity: .3; } 50% { background-position: 0 0; opacity: .86; } }
+@keyframes rostarScreenGlint { 0%,100% { background-position: 100% 0; opacity: .48; } 50% { background-position: 0 0; opacity: .98; } }
+
+/* Tablet and phone layout: keep the device inside the viewport. */
+@media (max-width: 760px) {
+  .content-shell { padding-inline: 12px !important; }
+  .content-section { padding-left: 12px !important; padding-right: 12px !important; }
+  .music-player.hardware-player {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    width: calc(100% - 8px) !important;
+    max-width: calc(100% - 8px) !important;
+    margin-inline: auto !important;
+    padding: 10px !important;
+    gap: 9px !important;
+    border-radius: 42px !important;
+  }
+  .hardware-lens { flex: 0 0 clamp(58px, 15vw, 82px) !important; width: clamp(58px, 15vw, 82px) !important; }
+  .hardware-main { flex: 1 1 0% !important; width: 0 !important; min-width: 0 !important; }
+  .hardware-topline { font-size: 12px !important; margin: 0 2px 6px !important; }
+  .hardware-topline span:last-child { display: none; }
+  .hardware-screen { min-height: 66px; padding: 7px 8px; gap: 7px; }
+  .hardware-eq { flex: 0 0 25px; height: 27px; gap: 2px; padding: 0 3px; }
+  .hardware-eq i { width: 2px; }
+  .hardware-track-copy { gap: 3px; }
+  .hardware-track-copy small { font-size: 11px !important; }
+  .hardware-track-copy h3 { font-size: clamp(17px, 4.4vw, 22px) !important; line-height: 1.08 !important; white-space: normal; }
+  .hardware-track-copy p { font-size: 11px !important; }
+  .hardware-screen-brand { font-size: 22px !important; padding-left: 6px; }
+  .hardware-control-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 7px 9px;
+    padding: 9px 1px 0;
+  }
+  .hardware-transport { gap: 4px; }
+  .hardware-player .music-skip-button { width: 30px; height: 29px; font-size: 12px !important; }
+  .hardware-player .music-play-button { width: 38px; height: 36px; font-size: 17px !important; }
+  .hardware-timeline { min-width: 0 !important; }
+  .hardware-timeline .music-time-row { font-size: 12px !important; }
+  .hardware-volume { grid-column: 1 / -1; width: 100% !important; max-width: none; gap: 9px; padding: 0 2px; }
+  .hardware-volume label { font-size: 12px !important; }
+  .hardware-player .music-player-note { font-size: 11px !important; margin: 7px 2px 0; }
+  .section-kicker, .mini-label { font-size: 12px !important; }
+  .section-aside, .panel-topline { font-size: 12px !important; }
+  .hero-entry-intro { font-size: 16px !important; }
+  .hero-pass-form label { font-size: 14px !important; }
+  .hero-pass-form input, .hero-pass-form select { font-size: 16px !important; }
+  .fan-number-hint { font-size: 13px !important; }
+  .gel-button, .small-control { font-size: 13px !important; }
+  .short-card-meta, .gallery-tile-meta, .gallery-tile-label { font-size: 12px !important; }
+}
+@media (max-width: 390px) {
+  .music-player.hardware-player { width: calc(100% - 4px) !important; max-width: calc(100% - 4px) !important; padding: 8px !important; gap: 7px !important; }
+  .hardware-lens { flex-basis: 54px !important; width: 54px !important; }
+  .hardware-lens-ring.ring-one { inset: 10px; }
+  .hardware-lens-ring.ring-two { inset: 18px; }
+  .hardware-screen-brand { display: none; }
+  .hardware-eq { flex-basis: 19px; }
+  .hardware-track-copy h3 { font-size: 16px !important; }
+  .hardware-track-copy p { font-size: 10px !important; }
+}
+
+/* Respect reduced-motion settings for the rest of the site, while keeping the
+   requested player VU indicator as a subtle opacity pulse. */
+@media (prefers-reduced-motion: reduce) {
+  .hardware-player { animation: none !important; }
+  .hardware-lens-ring.ring-one, .hardware-lens-ring.ring-two,
+  .hardware-lens-core, .hardware-lens-glint,
+  .hardware-player .hardware-screen::after { animation: none !important; }
+  .hardware-eq i { animation: rostarEqIdle 2.4s ease-in-out infinite alternate !important; }
+}
+
+/* Universal readable floor for small utility copy across every club page. */
+body :where(p, small, label, button, a, li, span, input, textarea, select, time) {
+  font-size: max(13px, min(17px, .95em)) !important;
+}
+@media (max-width: 760px) {
+  body :where(p, small, label, button, a, li, span, input, textarea, select, time) {
+    font-size: max(13px, min(16px, .95em)) !important;
+  }
+}

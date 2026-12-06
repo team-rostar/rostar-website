@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dff3fc">
+  <meta name="description" content="ROSTAR Stadium — a place for fan creations, shared moments, matchday updates and messages.">
+  <title>ROSTAR — Stadium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=35">
+  <link rel="stylesheet" href="stadium.css">
+  <link rel="stylesheet" href="v32-overrides.css?v=35">
+  <link rel="stylesheet" href="v34-overrides.css?v=35">
+  <link rel="stylesheet" href="v35-overrides.css?v=35">
+  <link rel="stylesheet" href="v38-gel-buttons.css?v=39">
+<link rel="stylesheet" href="v40-button-finish.css?v=40">
+</head>
+<body class="stadium-page">
+  <div class="page-sheen" aria-hidden="true"></div>
+
+  <header class="site-header stadium-site-header" id="top">
+    <a class="brand" href="index.html" aria-label="ROSTAR main home">
+      <img src="assets/rostar-logo.webp" alt="ROSTAR" class="brand-logo">
+      <span class="brand-sub">FAN COMMUNITY / STADIUM</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Stadium navigation">
+      <a href="index.html">HOME</a>
+      <a href="#team-wall">TEAM WALL</a>
+      <a href="#crowd-mosaic">CROWD MOSAIC</a>
+      <a href="#matchday">MATCHDAY</a>
+      <a href="#message-screen">MESSAGE</a>
+    </nav>
+    <div class="header-actions">
+      <button class="menu-toggle" id="stadiumMenuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav stadium-mobile-nav" id="stadiumMobileNav" aria-hidden="true">
+    <a href="index.html">MAIN HOME <span>00</span></a>
+    <a href="#team-wall">TEAM WALL <span>01</span></a>
+    <a href="#crowd-mosaic">CROWD MOSAIC <span>02</span></a>
+    <a href="#matchday">MATCHDAY <span>03</span></a>
+    <a href="#message-screen">MESSAGE ON THE SCREEN <span>04</span></a>
+    <p>ROSTAR / HERE TO BELONG.</p>
+  </nav>
+
+  <main class="stadium-main">
+    <section class="stadium-hero" aria-labelledby="stadiumTitle">
+      <div class="stadium-hero-rink" aria-hidden="true">
+        <span class="rink-center-circle"></span><span class="rink-line rink-line-one"></span><span class="rink-line rink-line-two"></span>
+      </div>
+      <div class="stadium-hero-content">
+        <div class="stadium-hero-top mono"><span>CLUB ROSTAR / FAN COMMUNITY</span><span>SEASON 01 · 2026</span></div>
+        <div class="stadium-hero-copy">
+          <p class="stadium-kicker mono"><i></i> THE PLACE WE SHARE</p>
+          <h1 id="stadiumTitle">THIS IS<br>OUR <em>STADIUM.</em></h1>
+          <p class="stadium-hero-description">A place for every fan to create, connect, celebrate and leave a message.<br><strong>Every part of ROSTAR starts with you.</strong></p>
+          <a class="stadium-scroll-button" href="#stadium-hub">EXPLORE THE STADIUM <b>↓</b></a>
+        </div>
+      </div>
+      <div class="stadium-scoreboard" aria-hidden="true">
+        <div class="scoreboard-top mono"><span>TEAM</span><span>ROSTAR</span><span>SUPPORT</span></div>
+        <div class="scoreboard-score"><strong>R</strong><span>＋</span><strong>YOU</strong></div>
+        <div class="scoreboard-bottom mono"><span>ONE TEAM</span></div>
+      </div>
+    </section>
+
+    <div class="stadium-content" id="stadium-hub">
+      <nav class="stadium-feature-nav" aria-label="Stadium features">
+        <a href="#team-wall"><span class="feature-index mono">01 / CREATE</span><strong>TEAM WALL</strong><i>↗</i></a>
+        <a href="#crowd-mosaic"><span class="feature-index mono">02 / TOGETHER</span><strong>CROWD MOSAIC</strong><i>↗</i></a>
+        <a href="#matchday"><span class="feature-index mono">03 / FOLLOW</span><strong>MATCHDAY</strong><i>↗</i></a>
+        <a href="#message-screen"><span class="feature-index mono">04 / CONNECT</span><strong>MESSAGE ON<br>THE SCREEN</strong><i>↗</i></a>
+      </nav>
+
+      <!-- 01 TEAM WALL -->
+      <section class="stadium-section" id="team-wall">
+        <div class="stadium-section-heading">
+          <div><p class="section-kicker mono">01 / FAN CREATIONS</p><h2>TEAM <em>WALL</em></h2><p class="section-lede">Leave your creation.</p></div>
+          <span class="section-index-stamp mono">POST YOUR<br>CREATION ↗</span>
+        </div>
+        <div class="team-wall-layout">
+          <form class="stadium-form glass-panel" id="wallForm">
+            <div class="form-topline mono"><span>SUBMIT YOUR WORK</span></div>
+            <label class="stadium-label" for="wallCreator">CREATOR NAME</label>
+            <input class="stadium-input" id="wallCreator" name="creator" type="text" maxlength="20" placeholder="YOUR NICKNAME" autocomplete="nickname" required>
+            <label class="stadium-label" for="wallTitle">WORK TITLE</label>
+            <input class="stadium-input" id="wallTitle" name="title" type="text" maxlength="40" placeholder="GIVE YOUR WORK A TITLE" required>
+            <label class="stadium-label" for="wallCategory">CATEGORY</label>
+            <select class="stadium-input" id="wallCategory" name="category">
+              <option value="FAN ART">FAN ART</option><option value="GRAPHIC / DESIGN">GRAPHIC / DESIGN</option><option value="PHOTO EDIT">PHOTO EDIT</option><option value="OTHER">OTHER</option>
+            </select>
+            <label class="stadium-label" for="wallImage">UPLOAD IMAGE</label>
+            <label class="stadium-upload-zone" for="wallImage">
+              <input id="wallImage" name="image" type="file" accept="image/png,image/jpeg,image/webp" required>
+              <span class="upload-icon">＋</span><strong id="wallUploadTitle">DROP YOUR IMAGE HERE</strong><small id="wallUploadHelp">JPG / PNG / WEBP · MAX 8MB</small>
+              <img id="wallImagePreview" alt="Selected artwork preview" hidden>
+            </label>
+            <label class="stadium-label" for="wallCaption">CAPTION <span>OPTIONAL</span></label>
+            <textarea class="stadium-input stadium-textarea" id="wallCaption" name="caption" rows="3" maxlength="180" placeholder="TELL US ABOUT YOUR WORK"></textarea>
+            <button class="stadium-submit" type="submit"><span>ADD TO TEAM WALL</span><b>↗</b></button>
+            <p class="form-note mono">PROTOTYPE · SAVED IN THIS BROWSER ONLY</p>
+          </form>
+
+          <div class="wall-gallery-area">
+            <div class="wall-toolbar"><div><p class="mini-label mono">THE COMMUNITY GALLERY</p><h3>MADE BY <em>FANS.</em></h3></div><span class="wall-post-count mono" id="wallPostCount">00 POSTS</span></div>
+            <div class="wall-grid" id="wallGrid" aria-live="polite">
+              <div class="stadium-empty-state"><span class="empty-star">✳</span><strong>THE WALL IS WAITING.</strong><p>Be the first to share your ROSTAR creation.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 CROWD MOSAIC -->
+      <section class="stadium-section mosaic-section" id="crowd-mosaic">
+        <div class="stadium-section-heading">
+          <div><p class="section-kicker mono">02 / ONE IMAGE made by us</p><h2>CROWD <em>MOSAIC</em></h2><p class="section-lede">One small tile from each fan. Together, we make one big picture.</p></div>
+          <span class="section-index-stamp mono">EVERY TILE<br>COUNTS ↗</span>
+        </div>
+        <div class="mosaic-layout glass-panel">
+          <div class="mosaic-board-wrap">
+            <div class="mosaic-board-heading mono"><span>ROSTAR / COMMUNITY MOSAIC</span><span id="mosaicCounter">000 TILES ADDED</span></div>
+            <div class="mosaic-board" id="mosaicBoard" aria-label="Community photo mosaic">
+              <div class="mosaic-wordmark" aria-hidden="true">ROSTAR</div>
+            </div>
+            <div class="mosaic-board-footer mono"><span>EVERY FAN IS PART OF THE PICTURE</span><span>↗ ADD YOUR TILE</span></div>
+            <div class="mosaic-contribution-manager" id="mosaicContributionManager" hidden aria-live="polite"></div>
+          </div>
+          <form class="mosaic-form" id="mosaicForm">
+            <p class="mini-label mono">ADD YOUR PIECE</p>
+            <h3>SMALL TILE.<br><em>ONE BIG TEAM.</em></h3>
+            <p class="body-copy">Upload a picture and leave your name. Your image will become one tile in the ROSTAR crowd mosaic.</p>
+            <label class="stadium-label" for="mosaicName">YOUR NAME</label>
+            <input class="stadium-input" id="mosaicName" name="name" maxlength="20" placeholder="YOUR NICKNAME" autocomplete="nickname" required>
+            <label class="stadium-label" for="mosaicImage">YOUR PHOTO / IMAGE</label>
+            <label class="mosaic-upload" for="mosaicImage"><input id="mosaicImage" type="file" accept="image/png,image/jpeg,image/webp" required><span>＋</span><b id="mosaicUploadTitle">CHOOSE YOUR TILE</b><small id="mosaicUploadHelp">SQUARE IMAGES WORK BEST · MAX 8MB</small></label>
+            <button class="stadium-submit" type="submit"><span>ADD MY TILE</span><b>↗</b></button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 03 MATCHDAY SCHEDULE -->
+      <section class="stadium-section schedule-section" id="matchday">
+        <div class="stadium-section-heading">
+          <div><p class="section-kicker mono">03 / OFFICIAL UPDATES</p><h2>MATCHDAY <em>SCHEDULE</em></h2><p class="section-lede">Keep every ROSTAR moment on your calendar.</p></div>
+          <span class="section-index-stamp mono">SAVE THE<br>DATE ↗</span>
+        </div>
+        <div class="schedule-board glass-panel">
+          <div class="schedule-board-top"><div><p class="mini-label mono">CLUB ROSTAR / OFFICIAL CALENDAR</p><h3>UPCOMING <em>EVENTS.</em></h3></div><div class="schedule-live mono"><i></i> OFFICIAL FEED</div></div>
+          <div class="schedule-filters" role="group" aria-label="Schedule filters">
+            <button class="schedule-filter is-active" type="button" data-schedule-filter="ALL">ALL</button>
+            <button class="schedule-filter" type="button" data-schedule-filter="CONTENT">CONTENT</button>
+            <button class="schedule-filter" type="button" data-schedule-filter="EVENT">EVENT</button>
+            <button class="schedule-filter" type="button" data-schedule-filter="LIVE">LIVE</button>
+          </div>
+          <div class="schedule-list" id="scheduleList" aria-live="polite">
+            <div class="schedule-empty"><span class="schedule-empty-date">TBA</span><div><span class="schedule-type">OFFICIAL UPDATE</span><h4>THE NEXT MATCHDAY IS ON ITS WAY.</h4><p>ROSTAR's official schedule will appear here as soon as it is announced.</p></div><span class="schedule-status mono">STAY TUNED</span></div>
+          </div>
+          <div class="schedule-board-bottom mono"><span>DATES AND DETAILS WILL BE UPDATED BY ROSTAR</span></div>
+        </div>
+      </section>
+
+      <!-- 04 MESSAGE ON THE SCREEN -->
+      <section class="stadium-section message-section" id="message-screen">
+        <div class="stadium-section-heading">
+          <div><p class="section-kicker mono">04 / FAN LETTERS</p><h2>MESSAGE ON <em>THE SCREEN</em></h2><p class="section-lede">Leave a message for ROSTAR. Let your words light up the screen.</p></div>
+          <span class="section-index-stamp mono">YOUR WORDS<br>ON DISPLAY ↗</span>
+        </div>
+        <div class="message-layout">
+          <div class="jumbotron-wrap">
+            <div class="jumbotron-frame">
+              <div class="jumbotron-top mono"><span><i></i> LIVE FROM THE STANDS</span><span>ROSTAR MESSAGE BOARD</span></div>
+              <div class="jumbotron-screen" id="jumbotronScreen" aria-live="polite">
+                <div class="screen-watermark">R</div>
+                <p class="screen-overline mono" id="screenRecipient">A MESSAGE FOR ROSTAR</p>
+                <blockquote id="screenMessage">YOUR MESSAGE<br>COULD BE HERE.</blockquote>
+                <div class="screen-signature"><span class="mono" id="screenSender">FROM: THE CROWD</span><span class="screen-stars">✦ ✦ ✦</span></div>
+              </div>
+              <div class="jumbotron-bottom mono"><span>CLUB ROSTAR</span></div>
+            </div>
+            <div class="message-recent-bar"><span class="mono">RECENT MESSAGES</span><strong id="messageCount">000 LETTERS</strong></div>
+            <div class="message-recent-list" id="messageRecentList" aria-live="polite"><p class="message-recent-empty">The screen is ready for your first message.</p></div>
+          </div>
+
+          <form class="stadium-form message-form glass-panel" id="messageForm">
+            <div class="form-topline mono"><span>WRITE A FAN LETTER</span><span>TO ROSTAR</span></div>
+            <label class="stadium-label" for="messageName">YOUR NAME</label>
+            <input class="stadium-input" id="messageName" name="name" maxlength="20" placeholder="YOUR NICKNAME" autocomplete="nickname" required>
+            <label class="stadium-label" for="messageRecipient">SEND TO</label>
+            <select class="stadium-input" id="messageRecipient" name="recipient">
+              <option value="ROSTAR">ALL OF ROSTAR</option>
+              <option value="YUGEON">YUGEON #17</option>
+              <option value="REN">REN #23</option>
+              <option value="YUHYEON">YUHYEON #06</option>
+              <option value="YUNJE">YUNJE #99</option>
+              <option value="JOOWON">JOOWON #56</option>
+            </select>
+            <label class="stadium-label" for="fanMessage">YOUR MESSAGE <span>MAX 240 CHARACTERS</span></label>
+            <textarea class="stadium-input stadium-textarea message-textarea" id="fanMessage" name="message" rows="7" maxlength="240" placeholder="WRITE SOMETHING FROM THE HEART..." required></textarea>
+            <div class="message-form-meta"><span class="mono">MAKE IT COUNT.</span><span class="mono" id="messageCharCount">000 / 240</span></div>
+            <button class="stadium-submit" type="submit"><span>PUT IT ON THE SCREEN</span><b>↗</b></button>
+          </form>
+        </div>
+      </section>
+
+      <div class="stadium-closing-line"><span class="mono">THIS IS OUR STADIUM.</span><strong>WE'RE BETTER <em>TOGETHER.</em></strong><span class="mono">ROSTAR / HERE TO BELONG.</span></div>
+    </div>
+  </main>
+
+  <footer class="site-footer stadium-footer">
+    <div class="footer-main"><div><div class="footer-wordmark">ROSTAR<span>®</span></div><p>HERE TO BELONG.<br>THIS IS OUR TEAM.</p></div><a href="#top" class="back-top mono">BACK TO TOP ↑</a></div>
+    <div class="footer-bottom mono"><span>CLUB ROSTAR / FAN COMMUNITY</span><span>CREATE · SHARE · CONNECT</span><span>© ROSTAR. ALL RIGHTS RESERVED.</span></div>
+  </footer>
+
+  <div class="wall-lightbox" id="wallLightbox" role="dialog" aria-modal="true" aria-labelledby="wallLightboxTitle" hidden>
+    <button class="wall-lightbox-close" id="wallLightboxClose" type="button" aria-label="이미지 확대 보기 닫기">×</button>
+    <figure class="wall-lightbox-figure">
+      <img class="wall-lightbox-image" id="wallLightboxImage" alt="">
+      <figcaption class="wall-lightbox-caption">
+        <strong id="wallLightboxTitle"></strong>
+        <span id="wallLightboxMeta"></span>
+        <p id="wallLightboxDescription" hidden></p>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="toast stadium-toast" id="stadiumToast" role="status" aria-live="polite"></div>
+  <script src="stadium.js"></script>
+</body>
+</html>

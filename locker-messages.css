@@ -1,0 +1,50 @@
+/* FROM THE TEAM — locker-room message board */
+.locker-messages-section{width:min(1160px,calc(100% - 48px));margin:0 auto;padding:35px 0 70px}
+.locker-messages-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px}
+.locker-messages-heading h2{margin:8px 0 9px;color:#173f68;font:900 clamp(42px,7vw,76px)/.88 var(--display);letter-spacing:-.045em}
+.locker-messages-heading h2 em{font-style:normal;color:#5d91b2}
+.locker-messages-intro{margin:0;color:#718ba0;font-size:13px}
+.locker-messages-index{color:#8ca5b8;font-size:9px;letter-spacing:.12em}
+.locker-message-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.locker-message-tab{padding:11px 16px;border:1px solid rgba(66,112,146,.24);border-radius:4px;background:rgba(255,255,255,.62);color:#52738d;font:700 9px var(--mono);letter-spacing:.06em;cursor:pointer;transition:.18s}
+.locker-message-tab.is-active{background:linear-gradient(180deg,#395a7c,#102b50);border-color:#9fb7c9;color:#fff;box-shadow:0 3px 8px rgba(20,53,83,.14)}
+.locker-message-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.locker-letter-card{min-width:0;border:1px solid rgba(91,139,172,.28);border-radius:8px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(228,241,248,.94));box-shadow:0 12px 32px rgba(35,76,107,.07)}
+.locker-letter-topline,.locker-letter-footer{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;color:#7893a8;font:8px var(--mono);letter-spacing:.06em}
+.locker-letter-topline{border-bottom:1px solid rgba(91,139,172,.17)}
+.locker-letter-label{color:#416b8d;font-weight:700}
+.locker-letter-body{padding:24px 22px 22px;min-height:230px;display:flex;flex-direction:column;align-items:flex-start}
+.locker-letter-eyebrow{margin:0 0 12px;color:#7795aa;font-size:8px;letter-spacing:.1em}
+.locker-letter-body h3{margin:0 0 13px;color:#173f68;font:900 clamp(25px,3vw,36px)/.95 var(--display);letter-spacing:-.025em}
+.locker-letter-body>p:not(.locker-letter-eyebrow){max-width:54ch;margin:0;color:#536f85;font-size:13px;line-height:1.85}
+.locker-letter-signoff{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:22px;color:#7893a8;font:8px var(--mono);letter-spacing:.08em}
+.locker-letter-signoff strong{color:#244d70;font:800 18px var(--display);letter-spacing:.02em}
+.locker-letter-signoff small{font:10px var(--mono);color:#7390a6}
+.locker-letter-footer{border-top:1px solid rgba(91,139,172,.17);background:rgba(214,232,242,.36)}
+.locker-message-empty{grid-column:1/-1;padding:42px 20px;text-align:center;border:1px dashed rgba(91,139,172,.38);border-radius:8px;color:#718ba0}
+.locker-message-empty span{font:8px var(--mono);letter-spacing:.12em}
+.locker-message-empty strong{display:block;margin:12px 0;color:#244d70;font:800 24px var(--display)}
+.locker-message-empty p{margin:0;font-size:12px}
+@media(max-width:680px){.locker-messages-section{width:calc(100% - 32px);padding:54px 0 64px}.locker-messages-heading{align-items:flex-start;flex-direction:column;gap:10px}.locker-message-list{grid-template-columns:1fr}.locker-letter-body{min-height:210px;padding:20px 18px}.locker-message-tab{flex:1;padding:11px 8px;font-size:8px}.locker-letter-topline,.locker-letter-footer{font-size:7px}}
+
+.locker-player-message-list{grid-template-columns:repeat(2,minmax(0,1fr))}.locker-player-message-list .locker-letter-card{min-height:100%}@media(max-width:680px){.locker-player-message-list{grid-template-columns:1fr}}
+
+/* Layout normalization for individual player note cards */
+.locker-player-message-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:16px!important}
+.locker-player-message-list .locker-letter-card{display:flex!important;flex-direction:column!important;min-width:0!important;width:100%!important;min-height:0!important}
+.locker-player-message-list .locker-letter-topline,
+.locker-player-message-list .locker-letter-footer{flex:0 0 auto!important;min-height:0!important;padding:12px 16px!important;font:8px/1.35 var(--mono)!important;letter-spacing:.06em!important}
+.locker-player-message-list .locker-letter-topline time{font:8px/1.35 var(--mono)!important;white-space:nowrap!important}
+.locker-player-message-list .locker-letter-body{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:flex-start!important;min-height:205px!important;padding:23px 22px 20px!important}
+.locker-player-message-list .locker-letter-eyebrow{margin:0 0 12px!important;font:8px/1.4 var(--mono)!important;letter-spacing:.1em!important}
+.locker-player-message-list .locker-letter-body h3{margin:0 0 13px!important;font:900 clamp(25px,3vw,36px)/.98 var(--display)!important;letter-spacing:-.025em!important}
+.locker-player-message-list .locker-letter-body>p:not(.locker-letter-eyebrow){max-width:54ch!important;margin:0!important;font:13px/1.8 var(--body, Manrope, sans-serif)!important}
+.locker-player-message-list .locker-letter-signoff{margin-top:auto!important;padding-top:20px!important;font:8px/1.4 var(--mono)!important}
+.locker-player-message-list .locker-letter-signoff strong{font:800 18px/1.2 var(--display)!important}
+.locker-player-message-list .locker-letter-signoff small{font:10px/1.2 var(--mono)!important}
+@media(max-width:680px){
+  .locker-player-message-list{grid-template-columns:minmax(0,1fr)!important}
+  .locker-player-message-list .locker-letter-body{min-height:190px!important;padding:20px 18px!important}
+  .locker-player-message-list .locker-letter-body h3{font-size:29px!important}
+  .locker-player-message-list .locker-letter-body>p:not(.locker-letter-eyebrow){font-size:12px!important;line-height:1.75!important}
+}

@@ -1,0 +1,245 @@
+/* v39 — calmer, high-contrast capsule buttons. Keeps the rounded shape without the glossy overlays. */
+:root {
+  --rostar-button-bg: #194d69;
+  --rostar-button-bg-hover: #245f7d;
+  --rostar-button-border: #a9c8d8;
+}
+
+.gel-button,
+.small-control,
+.stadium-scroll-button,
+.stadium-submit,
+.schedule-filter,
+.message-delete-button,
+.wall-delete-button,
+.mosaic-delete-button,
+.desktop-nav a[data-nav="entry"],
+.player-close,
+.player-switcher button,
+.back-locker-button {
+  border: 1px solid var(--rostar-button-border) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #245d79 0%, var(--rostar-button-bg) 100%) !important;
+  color: #ffffff !important;
+  text-shadow: none !important;
+  box-shadow: 0 2px 4px rgba(12, 43, 63, .14) !important;
+  transition: background-color .15s ease, border-color .15s ease, transform .15s ease !important;
+}
+
+/* Remove the bright reflection layers from the previous gel treatment. */
+.gel-button::before,
+.gel-button::after,
+.small-control::before,
+.small-control::after,
+.stadium-scroll-button::before,
+.stadium-scroll-button::after,
+.stadium-submit::before,
+.stadium-submit::after,
+.schedule-filter::before,
+.schedule-filter::after,
+.message-delete-button::before,
+.message-delete-button::after,
+.wall-delete-button::before,
+.wall-delete-button::after,
+.mosaic-delete-button::before,
+.mosaic-delete-button::after,
+.desktop-nav a[data-nav="entry"]::before,
+.desktop-nav a[data-nav="entry"]::after,
+.player-close::before,
+.player-close::after,
+.player-switcher button::before,
+.player-switcher button::after,
+.back-locker-button::before,
+.back-locker-button::after {
+  content: none !important;
+  display: none !important;
+}
+
+.gel-button,
+.stadium-scroll-button {
+  min-height: 46px;
+  padding: 12px 25px !important;
+}
+
+.gel-button > *,
+.stadium-scroll-button > *,
+.stadium-submit > * {
+  position: relative;
+  z-index: 1;
+}
+
+.small-control,
+.player-close,
+.player-switcher button,
+.back-locker-button {
+  min-height: 37px;
+  padding: 8px 18px !important;
+  font-weight: 700;
+}
+
+.stadium-submit {
+  min-height: 48px;
+  padding: 13px 22px !important;
+}
+
+.schedule-filter {
+  min-height: 34px;
+  padding: 7px 16px !important;
+  font-size: 10px !important;
+  background: #edf5f8 !important;
+  color: #244c64 !important;
+  border-color: #b7cfdb !important;
+  box-shadow: none !important;
+}
+
+.schedule-filter.is-active {
+  background: #194d69 !important;
+  color: #ffffff !important;
+  border-color: #194d69 !important;
+  box-shadow: 0 1px 3px rgba(12, 43, 63, .16) !important;
+}
+
+.desktop-nav a[data-nav="entry"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 18px !important;
+  text-decoration: none;
+}
+
+/* Destructive actions use a restrained rose tone, with the same simple shape. */
+.delete-control,
+.message-delete-button,
+.wall-delete-button,
+.mosaic-delete-button {
+  background: #845061 !important;
+  border-color: #c9a6b1 !important;
+  color: #ffffff !important;
+  text-shadow: none !important;
+  box-shadow: 0 2px 4px rgba(71, 31, 44, .12) !important;
+}
+
+.message-delete-button,
+.wall-delete-button,
+.mosaic-delete-button {
+  min-height: 32px;
+  padding: 6px 13px !important;
+  font-size: 9px !important;
+}
+
+.player-switcher button {
+  border-width: 1px !important;
+  font-size: 9px !important;
+}
+
+.gel-button:hover,
+.small-control:hover:not(:disabled),
+.stadium-scroll-button:hover,
+.stadium-submit:hover:not(:disabled),
+.message-delete-button:hover:not(:disabled),
+.wall-delete-button:hover:not(:disabled),
+.mosaic-delete-button:hover:not(:disabled),
+.player-close:hover,
+.player-switcher button:hover,
+.back-locker-button:hover {
+  background: var(--rostar-button-bg-hover) !important;
+  transform: translateY(-1px);
+  filter: none !important;
+}
+
+.delete-control:hover,
+.message-delete-button:hover:not(:disabled),
+.wall-delete-button:hover:not(:disabled),
+.mosaic-delete-button:hover:not(:disabled) {
+  background: #945b6d !important;
+}
+
+.schedule-filter:hover {
+  background: #e1eef4 !important;
+  transform: none;
+  filter: none !important;
+}
+
+.schedule-filter.is-active:hover {
+  background: #245f7d !important;
+  color: #ffffff !important;
+}
+
+.gel-button:active,
+.small-control:active:not(:disabled),
+.stadium-scroll-button:active,
+.stadium-submit:active:not(:disabled),
+.message-delete-button:active:not(:disabled),
+.wall-delete-button:active:not(:disabled),
+.mosaic-delete-button:active:not(:disabled),
+.player-close:active,
+.player-switcher button:active,
+.back-locker-button:active {
+  transform: none;
+  box-shadow: inset 0 1px 2px rgba(5, 29, 44, .18) !important;
+}
+
+.gel-button:focus-visible,
+.small-control:focus-visible,
+.stadium-scroll-button:focus-visible,
+.stadium-submit:focus-visible,
+.schedule-filter:focus-visible,
+.message-delete-button:focus-visible,
+.wall-delete-button:focus-visible,
+.mosaic-delete-button:focus-visible,
+.desktop-nav a[data-nav="entry"]:focus-visible,
+.player-close:focus-visible,
+.player-switcher button:focus-visible,
+.back-locker-button:focus-visible {
+  outline: 2px solid #237eaa;
+  outline-offset: 3px;
+}
+
+.gel-button:disabled,
+.small-control:disabled,
+.stadium-submit:disabled,
+.message-delete-button:disabled,
+.wall-delete-button:disabled,
+.mosaic-delete-button:disabled {
+  opacity: .52;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* With PRINT removed, keep the two remaining ENTRY ID actions balanced. */
+.hero-issued-pass .issued-actions {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.hero-issued-pass .issued-actions .small-control,
+.hero-issued-pass .issued-actions .enter-locker-action {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+}
+
+@media (max-width: 760px) {
+  .gel-button,
+  .stadium-scroll-button {
+    min-height: 44px;
+    padding: 11px 21px !important;
+  }
+  .stadium-submit {
+    min-height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gel-button,
+  .small-control,
+  .stadium-scroll-button,
+  .stadium-submit,
+  .schedule-filter,
+  .message-delete-button,
+  .wall-delete-button,
+  .mosaic-delete-button,
+  .player-close,
+  .player-switcher button,
+  .back-locker-button {
+    transition: none !important;
+  }
+}

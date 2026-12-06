@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dff3fc">
+  <meta name="description" content="ROSTAR — Official ROSTAR website. Music, team and media.">
+  <title>ROSTAR — Official Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=35">
+  <link rel="stylesheet" href="v32-overrides.css?v=35">
+  <link rel="stylesheet" href="v34-overrides.css?v=35">
+  <link rel="stylesheet" href="v35-overrides.css?v=35">
+  <link rel="stylesheet" href="v36-overrides.css?v=36">
+  <link rel="stylesheet" href="v37-overrides.css?v=37">
+  <link rel="stylesheet" href="v38-gel-buttons.css?v=39">
+<link rel="stylesheet" href="v40-button-finish.css?v=40">
+
+  <style id="rostar-intro-styles">
+    #rostar-intro { position: fixed; inset: 0; z-index: 100000; background: #000; display: grid; place-items: center; opacity: 1; visibility: visible; transition: opacity .7s ease, visibility .7s ease; }
+    #rostar-intro.is-ending { opacity: 0; visibility: hidden; pointer-events: none; }
+    #rostar-intro video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+    #rostar-intro .intro-skip { position: absolute; right: 24px; bottom: max(24px, env(safe-area-inset-bottom)); border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(0,0,0,.45); color: #fff; padding: 10px 16px; font: 700 11px/1.2 Arial, sans-serif; letter-spacing: .12em; cursor: pointer; }
+    body.rostar-intro-playing { overflow: hidden; }
+    @media (max-width: 600px) { #rostar-intro video { object-fit: contain; } #rostar-intro .intro-skip { right: 14px; } }
+  </style>
+  <link rel="stylesheet" href="v41-header-brand-fix.css?v=43">
+</head>
+<body class="rostar-intro-playing">
+  <div id="rostar-intro" aria-label="ROSTAR intro video">
+    <video id="rostar-intro-video" autoplay muted playsinline preload="auto">
+      <source src="assets/intro.mp4" type="video/mp4">
+    </video>
+    <button class="intro-skip" id="rostar-intro-skip" type="button">SKIP →</button>
+  </div>
+
+  <div class="page-sheen" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="header-topbar"><a class="brand" href="#top" aria-label="ROSTAR home">
+      <img src="assets/rostar-logo.webp" alt="ROSTAR" class="brand-logo">
+    </a>
+    <p class="header-brand-tagline">We create music and shared experiences for those<br>who want to belong, participate, and become part of the team’s journey.</p>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#music" data-nav="music">MUSIC</a>
+      <a href="#game" data-nav="game">GAME</a>
+      <a href="#stadium" data-nav="stadium">STADIUM</a>
+      <a href="#gallery" data-nav="gallery">GALLERY</a>
+      <a href="#shorts" data-nav="shorts">SHORTS</a>
+      <a href="#entry" data-nav="entry">ENTRY ID</a>
+    </nav>
+    <div class="header-actions">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
+    </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <a href="#music">MUSIC <span>01</span></a>
+    <a href="#game">GAME <span>02</span></a>
+    <a href="#stadium">STADIUM <span>03</span></a>
+    <a href="#gallery">GALLERY <span>04</span></a>
+    <a href="#shorts">SHORTS <span>05</span></a>
+    <a href="#entry">ENTRY ID <span>06</span></a>
+    <p>ROSTAR / HERE TO BELONG.</p>
+  </nav>
+
+  <main>
+
+
+    <!-- ENTRY-FIRST HERO: issue a pass immediately, then enter the player locker room. -->
+    <section class="hero hero-entry-first" id="entry" aria-labelledby="heroTitle">
+      <div class="hero-entry-panel">
+        <div class="hero-entry-topline mono"><span>ROSTAR</span><span>SEASON 01 · 2026</span></div>
+        <div class="hero-entry-heading">
+          <p class="hero-kicker">WELCOME TO THE CLUB</p>
+          <h1 id="heroTitle">GET YOUR<br><em>ENTRY ID.</em></h1>
+          <p class="hero-entry-intro">Choose a number that represents you and get your pass to the ROSTAR locker room.</p>
+        </div>
+
+        <form id="passForm" class="pass-form hero-pass-form">
+          <label for="guestName">NAME / NICKNAME</label>
+          <input id="guestName" name="guestName" type="text" maxlength="16" placeholder="YOUR NAME" autocomplete="nickname" required>
+          <label for="fanNumber">YOUR FAN NUMBER</label>
+          <input id="fanNumber" name="fanNumber" type="text" inputmode="numeric" pattern="[0-9]{1,3}" minlength="1" maxlength="3" placeholder="ENTER 1–3 DIGITS" autocomplete="off" required>
+          <p class="fan-number-hint">Your own jersey number · 1–3 digits</p>
+          <button class="gel-button gel-button-primary form-submit" type="submit"><span>ISSUE MY ENTRY ID</span><b>↗</b></button>
+          <button class="small-control delete-control form-delete-pass" id="deletePass" type="button" hidden>DELETE SAVED ENTRY ID</button>
+        </form>
+
+        <div class="issued-pass hero-issued-pass" id="issuedPass" hidden>
+          <div class="issued-pass-ticket">
+            <div class="issued-top mono"><span>CLUB ROSTAR</span></div>
+            <div class="issued-center"><div class="issued-r">R</div><div class="issued-info"><small>WELCOME TO THE CLUB</small><strong id="issuedName">GUEST</strong><span id="issuedFanNumber">FAN NUMBER / #00</span></div></div>
+            <div class="issued-code-row"><div class="ticket-barcode"></div><div class="issued-code"><small>ENTRY ID</small><b id="issuedCode">R-26-0000</b></div></div>
+            <div class="issued-bottom mono"><span>HERE TO BELONG.</span><span>ACCESS GRANTED ✓</span></div>
+          </div>
+          <div class="issued-actions hero-issued-actions">
+            <button class="small-control" id="changePass" type="button">EDIT PASS</button>
+            <button class="gel-button gel-button-primary enter-locker-action" id="enterLocker" type="button"><span>ENTER LOCKER ROOM</span><b>→</b></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-team-visual">
+        <img src="assets/rostar-hero-players.webp" alt="Five ROSTAR ice hockey players on the rink, wearing numbers 17, 23, 99, 06 and 56">
+      </div>
+    </section>
+
+    <div class="content-shell">
+      <!-- 01 MUSIC PLAYER -->
+      <section class="content-section music-section" id="music">
+        <div class="section-heading">
+          <div><p class="section-kicker mono">01 / OFFICIAL AUDIO</p><h2>ROSTAR <em>MUSIC</em></h2></div>
+        </div>
+        <div class="music-player hardware-player" aria-label="ROSTAR digital music player">
+          <div class="hardware-lens" aria-hidden="true">
+            <div class="hardware-lens-ring ring-one"></div>
+            <div class="hardware-lens-ring ring-two"></div>
+            <div class="hardware-lens-core"><span></span></div>
+            <i class="hardware-lens-glint"></i>
+          </div>
+          <div class="hardware-main">
+            <div class="hardware-ui">
+            <div class="hardware-topline"><span><i class="status-led"></i> ROSTAR DIGITAL AUDIO</span></div>
+            <div class="hardware-screen">
+              <div class="hardware-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="hardware-track-copy">
+                <small>NOW PLAYING</small>
+                <h3 id="musicTrackTitle">BEST WRONG TURN</h3>
+                <p id="musicTrackArtist">ROSTAR / FEATURED TRACK</p>
+              </div>
+              <div class="hardware-screen-brand" aria-hidden="true">R</div>
+              </div>
+            <div class="hardware-control-row">
+              <div class="hardware-transport">
+                <button class="music-skip-button" id="musicPrevious" type="button" aria-label="이전 곡" title="이전 곡">|◀</button>
+                <button class="music-play-button" id="musicPlayPause" type="button" aria-label="재생">▶</button>
+                <button class="music-skip-button" id="musicNext" type="button" aria-label="다음 곡" title="다음 곡">▶|</button>
+              </div>
+              <div class="hardware-timeline">
+                <div class="music-time-row mono"><span id="musicCurrentTime">00:00</span><span id="musicDuration">--:--</span></div>
+                <input class="music-seek" id="musicSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="음악 재생 위치" disabled>
+              </div>
+              <div class="music-volume-control hardware-volume"><label for="musicVolume" class="mono">VOL</label><input id="musicVolume" type="range" min="0" max="1" value="0.8" step="0.01" aria-label="음량"></div>
+            </div>
+            <p class="music-player-note mono" id="musicPlayerNote">SELECT PLAY TO LISTEN</p>
+          </div>
+          </div>
+        </div>
+        <audio id="rostarAudio" preload="metadata"></audio>
+      </section>
+
+      <!-- 02 GAME HIGHLIGHT -->
+      <section class="content-section game-section reveal" id="game">
+        <div class="section-heading">
+          <div><p class="section-kicker mono">02 / MAIN MEDIA</p><h2>GAME <em>HIGHLIGHT</em></h2></div>
+          <div class="section-aside mono"><span>ROSTAR ORIGINAL</span></div>
+        </div>
+        <div class="glass-panel highlight-panel">
+          <div class="panel-topline mono"><span><i class="status-led"></i> CONCEPT FILM</span></div>
+          <div class="main-film-player" id="mainFilmPlayer">
+            <video class="main-film-video" id="mainFilmVideo" controls playsinline preload="metadata" poster="assets/game-highlight-poster.jpg" aria-label="ROSTAR main concept film">
+              <source src="assets/game-highlight.mp4" type="video/mp4">
+              이 브라우저에서는 영상을 재생할 수 없습니다.
+            </video>
+          </div>
+          <div class="film-caption"><div><h3>THE FIRST<br> <em>FACE-OFF</em></h3></div><div class="film-meta mono"><span>MAIN VIDEO</span></div></div>
+        </div>
+      </section>
+
+      <!-- 02 STADIUM / MAIN-PAGE PREVIEW -->
+      <section class="content-section home-stadium-section reveal" id="stadium">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker mono">03 / FAN COMMUNITY</p>
+            <h2>HOME <em>STADIUM</em></h2>
+          </div>
+          <div class="section-aside mono"><span>COMMUNITY</span><span>OPEN TO ALL FANS</span></div>
+        </div>
+        <div class="home-stadium-layout">
+          <a class="home-stadium-visual" href="stadium.html" aria-label="Enter the ROSTAR Stadium fan community">
+            <div class="home-stadium-visual-top mono"><span>CLUB ROSTAR / FAN ZONE</span></div>
+            <div class="home-stadium-visual-copy">
+              <p class="mono">COME AND JOIN US</p>
+              <h3>THIS IS<br>OUR <em>STADIUM.</em></h3>
+              <span>CREATE · CONNECT · BELONG</span>
+            </div>
+            <div class="home-stadium-visual-bottom mono"><span>FAN COMMUNITY</span><b>ENTER STADIUM ↗</b></div>
+          </a>
+          <div class="home-stadium-side">
+            <div class="home-stadium-feature-grid">
+              <a class="home-stadium-feature" href="stadium.html#team-wall">
+                <span class="home-feature-top mono"><b>01 / CREATE</b><i>↗</i></span>
+                <strong>TEAM<br>WALL</strong>
+                <small>FAN ART & CREATIONS</small>
+              </a>
+              <a class="home-stadium-feature" href="stadium.html#crowd-mosaic">
+                <span class="home-feature-top mono"><b>02 / TOGETHER</b><i>↗</i></span>
+                <strong>CROWD<br>MOSAIC</strong>
+                <small>ONE IMAGE, MANY FANS</small>
+              </a>
+              <a class="home-stadium-feature" href="stadium.html#matchday">
+                <span class="home-feature-top mono"><b>03 / FOLLOW</b><i>↗</i></span>
+                <strong>MATCHDAY<br>SCHEDULE</strong>
+                <small>OFFICIAL UPDATES</small>
+              </a>
+              <a class="home-stadium-feature" href="stadium.html#message-screen">
+                <span class="home-feature-top mono"><b>04 / CONNECT</b><i>↗</i></span>
+                <strong>MESSAGE<br>ON THE SCREEN</strong>
+                <small>LEAVE A FAN LETTER</small>
+              </a>
+            </div>
+            <div class="home-stadium-footer">
+              <p>Every creation, moment and message becomes part of ROSTAR.</p>
+              <a class="gel-button gel-button-primary" href="stadium.html"><span>EXPLORE THE STADIUM</span><b>↗</b></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 GAME STILL CUT -->
+      <section class="content-section gallery-section reveal" id="gallery">
+        <div class="section-heading">
+          <div><p class="section-kicker mono">04 / VISUAL ARCHIVE</p><h2>STILL <em>CUT</em></h2></div>
+          <div class="section-aside mono"><span>PHOTO ARCHIVE</span></div>
+        </div>
+        <div class="gallery-grid">
+          <button class="gallery-tile gallery-tile-large" type="button" data-gallery="still-01.webp" data-title="ROSTAR / DUO / WALKING TO THE ICE"><img class="gallery-photo" src="assets/still-01.webp" alt="ROSTAR still cut 01" loading="lazy"><span class="tile-placeholder tile-blue"><b>01</b><small>ROSTAR ARCHIVE</small></span><span class="tile-overlay"><b>01 / GAME STILL</b><i>↗</i></span></button>
+          <button class="gallery-tile" type="button" data-gallery="still-02.webp" data-title="ROSTAR / DUO / BETWEEN PERIODS"><img class="gallery-photo" src="assets/still-02.webp" alt="ROSTAR still cut 02" loading="lazy"><span class="tile-placeholder tile-blue"><b>02</b><small>ROSTAR ARCHIVE</small></span><span class="tile-overlay"><b>02 / GAME STILL</b><i>↗</i></span></button>
+          <button class="gallery-tile" type="button" data-gallery="still-03.webp" data-title="ROSTAR / TEAM / ON THE BENCH"><img class="gallery-photo" src="assets/still-03.webp" alt="ROSTAR still cut 03" loading="lazy"><span class="tile-placeholder tile-blue"><b>03</b><small>ROSTAR ARCHIVE</small></span><span class="tile-overlay"><b>03 / GAME STILL</b><i>↗</i></span></button>
+          <button class="gallery-tile" type="button" data-gallery="still-04.webp" data-title="ROSTAR / FACE OFF / GAME DAY"><img class="gallery-photo" src="assets/still-04.webp" alt="ROSTAR still cut 04" loading="lazy"><span class="tile-placeholder tile-blue"><b>04</b><small>ROSTAR ARCHIVE</small></span><span class="tile-overlay"><b>04 / GAME STILL</b><i>↗</i></span></button>
+          <button class="gallery-tile" type="button" data-gallery="still-05.webp" data-title="ROSTAR / DUO / BACK TO BACK"><img class="gallery-photo" src="assets/still-05.webp" alt="ROSTAR still cut 05" loading="lazy"><span class="tile-placeholder tile-blue"><b>05</b><small>ROSTAR ARCHIVE</small></span><span class="tile-overlay"><b>05 / GAME STILL</b><i>↗</i></span></button>
+          <button class="gallery-tile" type="button" data-gallery="still-06.webp" data-title="ROSTAR / TEAM / HUDDLE"><img class="gallery-photo" src="assets/still-06.webp" alt="ROSTAR still cut 06" loading="lazy"><span class="tile-placeholder tile-blue"><b>06</b><small>ROSTAR ARCHIVE</small></span><span class="tile-overlay"><b>06 / GAME STILL</b><i>↗</i></span></button>
+          <button class="gallery-tile" type="button" data-gallery="still-07.webp" data-title="ROSTAR / ROSTAR / EQUIPMENT"><img class="gallery-photo" src="assets/still-07.webp" alt="ROSTAR still cut 07" loading="lazy"><span class="tile-placeholder tile-blue"><b>07</b><small>ROSTAR ARCHIVE</small></span><span class="tile-overlay"><b>07 / GAME STILL</b><i>↗</i></span></button>
+          <button class="gallery-tile" type="button" data-gallery="still-08.webp" data-title="ROSTAR / GAME / ON THE ICE"><img class="gallery-photo" src="assets/still-08.webp" alt="ROSTAR still cut 08" loading="lazy"><span class="tile-placeholder tile-blue"><b>08</b><small>ROSTAR ARCHIVE</small></span><span class="tile-overlay"><b>08 / GAME STILL</b><i>↗</i></span></button>
+        </div>
+      </section>
+
+      <!-- 04 SHORTS -->
+      <section class="content-section shorts-section reveal" id="shorts">
+        <div class="section-heading">
+          <div><p class="section-kicker mono">05 / SHORT VIDEO</p><h2>HIGHLIGHT <em>MEDLEY</em></h2></div>
+        </div>
+        <div class="shorts-grid">
+          <article class="short-card">
+            <div class="short-video-frame">
+              <video class="short-video" controls playsinline preload="metadata" poster="assets/short-01-poster.jpg" aria-label="Best Wrong Turn short video">
+                <source src="assets/short-01.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <div class="short-card-meta"><b>01 / BEST WRONG TURN</b><span>TRACK 01</span></div>
+          </article>
+          <article class="short-card">
+            <div class="short-video-frame">
+              <video class="short-video" controls playsinline preload="metadata" poster="assets/short-02-poster.jpg" aria-label="Somewhere We Don't Know short video">
+                <source src="assets/short-02.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <div class="short-card-meta"><b>02 / SOMEWHERE WE DON'T KNOW</b><span>TRACK 02</span></div>
+          </article>
+          <article class="short-card">
+            <div class="short-video-frame">
+              <video class="short-video" controls playsinline preload="metadata" poster="assets/short-03-poster.jpg" aria-label="Stay A Little Longer short video">
+                <source src="assets/short-03.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <div class="short-card-meta"><b>03 / STAY A LITTLE LONGER</b><span>TRACK 03</span></div>
+          </article>
+          <article class="short-card">
+            <div class="short-video-frame">
+              <video class="short-video" controls playsinline preload="metadata" poster="assets/short-04-poster.jpg" aria-label="ZIP short video">
+                <source src="assets/short-04.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <div class="short-card-meta"><b>04 / ZIP</b><span>TRACK 04</span></div>
+          </article>
+        </div>
+      </section>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main"><div><div class="footer-wordmark">ROSTAR<span>®</span></div><p>HERE TO BELONG.<br>THIS IS OUR TEAM.</p></div><a href="#top" class="back-top mono">BACK TO TOP ↑</a></div>
+    <div class="footer-bottom mono"><span>CLUB ROSTAR / EST. 2026</span><span>MUSIC · FANS · TEAM</span><span>© ROSTAR. ALL RIGHTS RESERVED.</span></div>
+  </footer>
+
+  <!-- VIDEO MODAL -->
+  <div class="modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="ROSTAR video">
+    <div class="modal-scrim" data-close-modal></div>
+    <div class="modal-panel video-modal-panel"><button class="modal-x" type="button" data-close-modal aria-label="닫기">×</button><div class="video-frame"><video id="modalVideo" controls playsinline preload="metadata"></video><div class="video-fallback" id="videoFallback"><span class="mono" id="videoFallbackLabel">ROSTAR ORIGINAL / VIDEO</span><b id="videoFallbackTitle">GAME<br>HIGHLIGHT</b><p id="videoFallbackHelp">Add your video file to the assets folder to play it here.</p></div></div></div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX -->
+  <div class="modal" id="galleryModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div class="modal-scrim" data-close-modal></div>
+    <div class="modal-panel gallery-modal-panel"><button class="modal-x" type="button" data-close-modal aria-label="닫기">×</button><div class="gallery-preview-art"><span class="gallery-preview-number" id="galleryPreviewNumber">01</span><span class="mono" id="galleryPreviewTitle">ROSTAR / STILL CUT</span></div></div>
+  </div>
+
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const screen = document.getElementById('rostar-intro');
+      const video = document.getElementById('rostar-intro-video');
+      const skip = document.getElementById('rostar-intro-skip');
+      if (!screen || !video) return;
+      let closed = false;
+      const closeIntro = () => {
+        if (closed) return;
+        closed = true;
+        screen.classList.add('is-ending');
+        document.body.classList.remove('rostar-intro-playing');
+        window.setTimeout(() => screen.remove(), 750);
+      };
+      video.addEventListener('ended', closeIntro, { once: true });
+      video.addEventListener('error', closeIntro, { once: true });
+      skip.addEventListener('click', closeIntro);
+      const playAttempt = video.play();
+      if (playAttempt && typeof playAttempt.catch === 'function') {
+        playAttempt.catch(() => {
+          // If autoplay is blocked, the intro remains visible and the visitor can start it by tapping.
+          const startOnTap = () => { video.play().catch(closeIntro); };
+          screen.addEventListener('click', startOnTap, { once: true });
+        });
+      }
+    })();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

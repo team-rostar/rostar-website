@@ -1,0 +1,174 @@
+/* v40 — centered button labels with a restrained, soft gel finish. */
+:root {
+  --rostar-button-finish-top: #395a7c;
+  --rostar-button-finish-bottom: #102b50;
+  --rostar-button-finish-border: #9fb7c9;
+}
+
+/* Center labels consistently in the capsule-style action buttons. */
+.gel-button,
+.small-control,
+.stadium-scroll-button,
+.stadium-submit,
+.schedule-filter,
+.message-delete-button,
+.wall-delete-button,
+.mosaic-delete-button,
+.desktop-nav a[data-nav="entry"],
+.player-close,
+.player-switcher button,
+.back-locker-button,
+#prevPlayer,
+#nextPlayer {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+}
+
+/* A little depth and a soft top highlight, without the heavy chrome effect. */
+.gel-button,
+.small-control,
+.stadium-scroll-button,
+.stadium-submit,
+.message-delete-button,
+.wall-delete-button,
+.mosaic-delete-button,
+.desktop-nav a[data-nav="entry"],
+.player-close,
+.player-switcher button,
+.back-locker-button,
+#prevPlayer,
+#nextPlayer {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.17) 0%, rgba(255,255,255,.035) 48%, rgba(0,0,0,.035) 100%),
+    linear-gradient(180deg, var(--rostar-button-finish-top) 0%, var(--rostar-button-finish-bottom) 100%) !important;
+  border-color: var(--rostar-button-finish-border) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.30),
+    0 2px 5px rgba(12,43,63,.16) !important;
+}
+
+/* Keep inactive filters light, but give them a slight raised edge. */
+.schedule-filter {
+  background-image: linear-gradient(180deg, #ffffff 0%, #e8f2f6 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 1px 3px rgba(12,43,63,.10) !important;
+}
+.schedule-filter.is-active {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.025)),
+    linear-gradient(180deg, #367894, #194d69) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 2px 4px rgba(12,43,63,.16) !important;
+}
+
+/* Delete actions keep the same subtle finish, differentiated by a muted rose. */
+.delete-control,
+.message-delete-button,
+.wall-delete-button,
+.mosaic-delete-button {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.025)),
+    linear-gradient(180deg, #966275 0%, #784859 100%) !important;
+  border-color: #d0aeb8 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 2px 5px rgba(71,31,44,.14) !important;
+}
+
+.gel-button:hover,
+.small-control:hover:not(:disabled),
+.stadium-scroll-button:hover,
+.stadium-submit:hover:not(:disabled),
+.message-delete-button:hover:not(:disabled),
+.wall-delete-button:hover:not(:disabled),
+.mosaic-delete-button:hover:not(:disabled),
+.player-close:hover,
+.player-switcher button:hover,
+.back-locker-button:hover,
+#prevPlayer:hover,
+#nextPlayer:hover {
+  filter: brightness(1.06) !important;
+  transform: translateY(-1px);
+}
+
+.schedule-filter:hover {
+  filter: brightness(.985) !important;
+  transform: none !important;
+}
+
+.gel-button:active,
+.small-control:active:not(:disabled),
+.stadium-scroll-button:active,
+.stadium-submit:active:not(:disabled),
+.message-delete-button:active:not(:disabled),
+.wall-delete-button:active:not(:disabled),
+.mosaic-delete-button:active:not(:disabled),
+.player-close:active,
+.player-switcher button:active,
+.back-locker-button:active,
+#prevPlayer:active,
+#nextPlayer:active {
+  transform: translateY(0) !important;
+  box-shadow: inset 0 1px 2px rgba(5,29,44,.18) !important;
+}
+
+/* Icon-only audio and modal controls keep their icons geometrically centered. */
+.music-control-row button,
+.music-track-play,
+.modal-x,
+.wall-lightbox-close,
+.menu-toggle {
+  text-align: center !important;
+  place-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gel-button,
+  .small-control,
+  .stadium-scroll-button,
+  .stadium-submit,
+  .schedule-filter,
+  .message-delete-button,
+  .wall-delete-button,
+  .mosaic-delete-button,
+  .player-close,
+  .player-switcher button,
+  .back-locker-button,
+  #prevPlayer,
+  #nextPlayer {
+    transition: none !important;
+  }
+}
+
+
+/* Navy finish for ROSTAR action buttons only. Audio/player controls retain their original styling. */
+.gel-button,
+.small-control,
+.stadium-scroll-button,
+.stadium-submit,
+.desktop-nav a[data-nav="entry"],
+.back-locker-button {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.17) 0%, rgba(255,255,255,.035) 48%, rgba(0,0,0,.035) 100%),
+    linear-gradient(180deg, #395a7c 0%, #183a61 52%, #0e284c 100%) !important;
+  border-color: #9fb7c9 !important;
+  color: #fff !important;
+}
+.gel-button:hover,
+.small-control:hover:not(:disabled),
+.stadium-scroll-button:hover,
+.stadium-submit:hover:not(:disabled),
+.desktop-nav a[data-nav="entry"]:hover,
+.back-locker-button:hover {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.04)),
+    linear-gradient(180deg, #496b8c 0%, #23486f 52%, #17365b 100%) !important;
+}
+
+/* Keep schedule filters consistent with the navy action-button palette. */
+.schedule-filter.is-active {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.025)),
+    linear-gradient(180deg, #395a7c, #102b50) !important;
+  border-color: #9fb7c9 !important;
+  color: #fff !important;
+}
